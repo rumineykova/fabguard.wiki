@@ -48,9 +48,9 @@ distance: Series[int] = pa.Field(ge=0)
 forced_redirection: Series[float] = pa.Field(isin=[0, 1, 2], nullable=True)
 ```
 
-## Use the appropriate Pandera constraints, such as `ge` (greater than or equal to) and `isin` (in a list), for your columns.
+Use the appropriate Pandera constraints, such as `ge` (greater than or equal to) and `isin` (in a list), for your columns.
 
-While creating validation tests for your input files, it's essential to specify the constraints for each column accurately. **Pandera** provides a range of built-in constraints to ensure data quality and consistency. Some of the commonly used constraints include:
+above we are using the build0-in **Pandera** constraints. Check the full list of build-in methods [here](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.checks.Check.html#pandera.api.checks.Check): 
 
 - `ge` (Greater than or equal to): This constraint checks if the values in a column are greater than or equal to a specified threshold. For example, you can use `ge=0` to ensure that all values are non-negative.
 
@@ -60,4 +60,4 @@ Here's how to use these constraints when defining column constraints in your val
 
 ```python
 distance: Series[int] = pa.Field(ge=0)
-
+```
