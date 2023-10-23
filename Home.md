@@ -50,13 +50,9 @@ forced_redirection: Series[float] = pa.Field(isin=[0, 1, 2], nullable=True)
 
 Use the appropriate Pandera constraints, such as `ge` (greater than or equal to) and `isin` (in a list), for your columns.
 
-above we are using the build0-in **Pandera** constraints. Check the full list of build-in methods [here](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.checks.Check.html#pandera.api.checks.Check): 
+above we are using the build-in **Pandera** constraints `ge` (Greater than or equal to) and `isin` (In a list). Check the full list of build-in methods [here](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.checks.Check.html#pandera.api.checks.Check): 
 
-- `ge` (Greater than or equal to): This constraint checks if the values in a column are greater than or equal to a specified threshold. For example, you can use `ge=0` to ensure that all values are non-negative.
-
-- `isin` (In a list): The `isin` constraint checks if the values in a column are part of a predefined list. This is useful for ensuring that values are within a specific set of valid options.
-
-Here's how to use these constraints when defining column constraints in your validation tests. For example, if you have a column named *distance* and you want to ensure that all distances are non-negative, you can use the `ge` constraint:
+Here's how to use these constraints when defining column constraints in your tests. For example, if you have a column named *distance* and you want to ensure that all distances are non-negative, you can use the `ge` constraint:
 
 ```python
 distance: Series[int] = pa.Field(ge=0)
