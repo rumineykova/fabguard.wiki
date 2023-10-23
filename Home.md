@@ -98,8 +98,7 @@ Column-level checks define simple tests that apply to all values in a column. Fo
 @pa.check(name1, element_wise=true)
 def names_in_routes(cls, name1):
     # Define your test logic here.
-
-```python
+```
 
 # Dataframe level checks
 For conditional tests or multi-column constraints, create custom test methods within the class. Use the @pa.dataframe_check decorator to mark these methods for testing. For example, to ensure that the country value in the locations.csv file matches the country in row 0 when the location type is "conflict_zone," use the following code:
