@@ -113,3 +113,5 @@ def conflict_zone_country_should_be_0(cls, df: pd.DataFrame) -> Series[bool]:
        raise ValueError(Errors.location_country_err(df.index[mask], config.locations))
    return ~mask
 ```
+
+Note that all errors are stored inside the error_messages.py file. Pass the number of faulty rows (`df.index[mask]`) and the name of the input file under test (`config.locations`) to ensure that the correct error message will be logged. 
