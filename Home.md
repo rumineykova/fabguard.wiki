@@ -46,6 +46,7 @@ name1: Series[pa.String] = pa.Field(nullable=false, alias='#"name1"')
 name2: Series[pa.String] = pa.Field(nullable=false)
 distance: Series[int] = pa.Field(ge=0)
 forced_redirection: Series[float] = pa.Field(isin=[0, 1, 2], nullable=True)
+```
 
 ## Use the appropriate Pandera constraints, such as `ge` (greater than or equal to) and `isin` (in a list), for your columns.
 
