@@ -70,3 +70,8 @@ Finally, we specify the constraints for the column `name`:
     name: Series[pa.String] = pa.Field(nullable=False, alias='#"name"')
 ``` 
 We use the alias parameter to specify the real name of the column in Python since # is a special character in Python. 
+
+4. Add the file in the tests\__init__.py
+5. Finally, register your file for testing. In registry.py in the test_all_files function add
+`self.register_for_test(<filename.classname>, <name of the file>)`. 
+
