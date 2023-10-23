@@ -74,4 +74,12 @@ We use the alias parameter to specify the real name of the column in Python sinc
 4. Add the file in the tests\__init__.py
 5. Finally, register your file for testing. In registry.py in the test_all_files function add
 `self.register_for_test(<filename.classname>, <name of the file>)`. 
-
+Your `registry.py` file should look as below: 
+```python 
+@fgcheck
+def test_all_files(self):
+    # self.register_for_test(location_scheme.LocationsScheme, config.locations)
+    self.register_for_test(location_schemetest.LocationsSchemeTest, config.locations)
+    self.register_for_test(routes_scheme.RoutesScheme, config.routes)
+    self.register_for_test(closures_scheme.ClosuresScheme, config.closures) 
+```
