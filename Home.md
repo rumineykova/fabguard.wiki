@@ -65,3 +65,8 @@ population: Series[float] = pa.Field(ge=0,nullable=True)
 
 - To specify that a filed cannot be null, set the `nullable` argument is `True.`. 
 
+Finnaly, we specify the contraints fo rthename columns: 
+```python 
+    name: Series[pa.String] = pa.Field(nullable=False, alias='#"name"')
+``` 
+We use the alias parameter to specify the real name of the column in Python since # is a special character in Python. 
