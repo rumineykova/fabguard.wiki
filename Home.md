@@ -89,4 +89,28 @@ Notice that we have commented all the other tests as to avoid noise in your test
 ```python 
 fabsim localhost flee_verify_input:car
 ```
- 
+## How-To: More Interesting Constraints
+
+In addition to the simple build-in tests and data constraints we saw above, you can also create, you can perform two additional types of checks: column-level checks and dataframe-level checks. 
+# Column-level checks
+Column-level checks define simple tests that apply to all values in a column. For example, to check if names are valid in the location file, use the decorator as follows:
+```python 
+@pa.check(name1, element_wise=true)
+def names_in_routes(cls, name1):
+    # Define your test logic here.
+
+```python
+
+# Dataframe level checks
+For conditional tests or multi-column constraints, create custom test methods within the class. Use the @pa.dataframe_check decorator to mark these methods for testing. For example, to ensure that the country value in the locations.csv file matches the country in row 0 when the location type is "conflict_zone," use the following code:
+
+```python 
+@pa.dataframe_check()
+def conflict_zone_country_should_be_0(cls, df: pd.DataFrame) -> Series[bool]:
+   country = df["country"][0]
+   mask = ((df["location_type"] == "conflict_zone") & (df["country"] != country))
+   
+   if mask.any():  # Check if any rows meet the condition
+       raise ValueError(Errors.location_country_err(df.index[mask], config.locations))
+   return ~mask
+```
