@@ -80,6 +80,13 @@ Your `registry.py` file should look as below:
 def test_all_files(self):
     # self.register_for_test(location_scheme.LocationsScheme, config.locations)
     self.register_for_test(location_test.LocationsSchemeTest, config.locations)
-    self.register_for_test(routes_scheme.RoutesScheme, config.routes)
-    self.register_for_test(closures_scheme.ClosuresScheme, config.closures) 
+    # self.register_for_test(routes_scheme.RoutesScheme, config.routes)
+    # self.register_for_test(closures_scheme.ClosuresScheme, config.closures) 
 ```
+Notice that we have commented all the other tests as to avoid noise in your testing. 
+
+6. Execute the test on a config files for a particular conflict. Below we run the test for the conflict car. The folder user test is `config_files/car`: 
+```python 
+fabsim localhost flee_verify_input:car
+```
+ 
