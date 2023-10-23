@@ -2,7 +2,7 @@
 
 ## Introduction
 
-**FabGuard** is a Python library that simplifies input file verification using the powerful data validation library **Pandera**. This documentation will guide you through the steps to use FabGuard for input file validation.
+**FabGuard** is a Python library that simplifies input file verification. It is based on the data validation library **Pandera** and adapted for FabFlee. This documentation will guide you through the steps to use FabGuard for input file verification.
 
 ## Prerequisites
 
