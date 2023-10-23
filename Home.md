@@ -31,3 +31,17 @@ To ensure efficient use of resources, all test files are loaded into memory only
 
 ```python
 FabGuard.get_instance().load_file(config.routes)
+
+## How-To: Creating Tests for an Input File
+
+In this guide, we will create tests for the *locations.csv* file as an example. Follow these steps to create your validation tests:
+
+1. Create a Python class that inherits from `pa.DataFrameModel`.
+
+2. In this class, define constraints for each column as fields of the class. For example, if you have a *routes* file with columns like *name1*, *name2*, *distance*, and *forced_redirection*, define the constraints as follows:
+
+```python
+name1: Series[pa.String] = pa.Field(nullable=false, alias='#"name1"')
+name2: Series[pa.String] = pa.Field(nullable=false)
+distance: Series[int] = pa.Field(ge=0)
+forced_redirection: Series[float] = pa.Field(isin=[0, 1, 2], nullable=True)
