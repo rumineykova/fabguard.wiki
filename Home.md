@@ -53,7 +53,6 @@ lon: Series[pa.Float] = pa.Field()
 
 You can refine the data-type constraints further by passing parameters to the `Field` constructor. 
 All build-in Pandera checks are available as name arguments to `Field`.
-For example, teh code snippets below use some of the built-in Pandera checks such as `ge` (greater than or equal to) and `isin` (in a list).
 
 ```python 
 location_type: Series[pa.String] = pa.Field(
@@ -62,15 +61,7 @@ conflict_date: Series[float] = pa.Field(nullable=True)
 population: Series[float] = pa.Field(ge=0,nullable=True)
 ```
 
+- Above we are using the build-in **Pandera** constraints `ge` (Greater than or equal to) and `isin` (In a list). Check the full list of build-in methods [here](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.checks.Check.html#pandera.api.checks.Check): 
 
+- To specify that a filed cannot be null, set the `nullable` argument is `True.`. 
 
-Above we are using the build-in **Pandera** constraints `ge` (Greater than or equal to) and `isin` (In a list). Check the full list of build-in methods [here](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.checks.Check.html#pandera.api.checks.Check): 
-
-To specify that a filed cannot be null, set the `nullable` argument is `True.`. 
-
-
-Here's how to use these constraints when defining column constraints in your tests. For example, if you have a column named *distance* and you want to ensure that all distances are non-negative, you can use the `ge` constraint:
-
-```python
-distance: Series[int] = pa.Field(ge=0)
-```
