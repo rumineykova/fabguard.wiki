@@ -31,6 +31,7 @@ To ensure efficient use of resources, all test files are loaded into memory only
 
 ```python
 FabGuard.get_instance().load_file(config.routes)
+```
 
 ## How-To: Creating Tests for an Input File
 
