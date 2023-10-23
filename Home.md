@@ -37,20 +37,37 @@ FabGuard.get_instance().load_file(config.routes)
 
 In this guide, we will create tests for the *locations.csv* file as an example. Follow these steps to create your validation tests:
 
-1. Create a Python class that inherits from `pa.DataFrameModel`.
-
-2. In this class, define constraints for each column as fields of the class. For example, if you have a *routes* file with columns like *name1*, *name2*, *distance*, and *forced_redirection*, define the constraints as follows:
+1. Add a new Python file location_test.csv and add it to the FaabGuard\tests folder. 
+2. Create a Python class Location_SchemeTest that inherits from `pa.DataFrameModel`.
+```
+class LocationsScheme(pa.DataFrameModel):
+```
+2. In this class, define constraints for each column as fields of the class. For example, if you have a *location* file with columns like *region*, *country*, *lat*, and *lon*, you can specify their data types as follows:
 
 ```python
-name1: Series[pa.String] = pa.Field(nullable=false, alias='#"name1"')
-name2: Series[pa.String] = pa.Field(nullable=false)
-distance: Series[int] = pa.Field(ge=0)
-forced_redirection: Series[float] = pa.Field(isin=[0, 1, 2], nullable=True)
+region: Series[pa.String] = pa.Field()
+country: Series[pa.String] = pa.Field()
+lat: Series[pa.Float] = pa.Field()
+lon: Series[pa.Float] = pa.Field()
 ```
 
-Use the appropriate Pandera constraints, such as `ge` (greater than or equal to) and `isin` (in a list), for your columns.
+You can refine the data-type constraints further by passing parameters to the `Field` constructor. 
+All build-in Pandera checks are available as name arguments to `Field`.
+For example, teh code snippets below use some of the built-in Pandera checks such as `ge` (greater than or equal to) and `isin` (in a list).
 
-above we are using the build-in **Pandera** constraints `ge` (Greater than or equal to) and `isin` (In a list). Check the full list of build-in methods [here](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.checks.Check.html#pandera.api.checks.Check): 
+```python 
+location_type: Series[pa.String] = pa.Field(
+     isin = ["conflict_zone", "town","camp", "forwarding_hub", "marker", "idpcamp"])
+conflict_date: Series[float] = pa.Field(nullable=True)
+population: Series[float] = pa.Field(ge=0,nullable=True)
+```
+
+
+
+Above we are using the build-in **Pandera** constraints `ge` (Greater than or equal to) and `isin` (In a list). Check the full list of build-in methods [here](https://pandera.readthedocs.io/en/stable/reference/generated/pandera.api.checks.Check.html#pandera.api.checks.Check): 
+
+To specify that a filed cannot be null, set the `nullable` argument is `True.`. 
+
 
 Here's how to use these constraints when defining column constraints in your tests. For example, if you have a column named *distance* and you want to ensure that all distances are non-negative, you can use the `ge` constraint:
 
