@@ -37,10 +37,10 @@ FabGuard.get_instance().load_file(config.routes)
 
 In this guide, we will create tests for the *locations.csv* file as an example. Follow these steps to create your validation tests:
 
-1. Add a new Python file location_test.csv and add it to the FaabGuard\tests folder. 
-2. Create a Python class Location_SchemeTest that inherits from `pa.DataFrameModel`.
+1. Add a new Python file location_test.py and add it to the FabGuard\tests folder. 
+2. Create a Python class LocationsSchemeTest that inherits from `pa.DataFrameModel`.
 ```
-class LocationsScheme(pa.DataFrameModel):
+class LocationsSchemeTest(pa.DataFrameModel):
 ```
 2. In this class, define constraints for each column as fields of the class. For example, if you have a *location* file with columns like *region*, *country*, *lat*, and *lon*, you can specify their data types as follows:
 
@@ -79,7 +79,7 @@ Your `registry.py` file should look as below:
 @fgcheck
 def test_all_files(self):
     # self.register_for_test(location_scheme.LocationsScheme, config.locations)
-    self.register_for_test(location_schemetest.LocationsSchemeTest, config.locations)
+    self.register_for_test(location_test.LocationsSchemeTest, config.locations)
     self.register_for_test(routes_scheme.RoutesScheme, config.routes)
     self.register_for_test(closures_scheme.ClosuresScheme, config.closures) 
 ```
